@@ -1,0 +1,70 @@
+# AI Study Log
+
+백엔드·AI 서비스 개발자를 목표로 공부한 내용을 날짜별로 기록하는 저장소입니다.
+개념을 제 말로 다시 설명하고, 직접 작성한 코드와 막혔던 부분까지 함께 남기는 것을 원칙으로 합니다.
+
+## 학습 분야
+
+| 분야 | 폴더 | 내용 |
+|---|---|---|
+| Python | [python-basic](python-basic) | 문법 기초, 자료구조 활용, 코딩 테스트 문제 풀이 |
+| 컴퓨터 구조 · 운영체제 | [computer-architecture-os](computer-architecture-os) | CPU, 메모리, 입출력, 프로세스, CPU 스케줄링 |
+| SQL | [sql](sql) | MySQL, 관계형 데이터베이스, 기본 SELECT 문 |
+| LLM | [llm](llm) | RAG 개념, LangChain LCEL 기반 RAG 챗봇 |
+| Git · GitHub | [git-github](git-github) | Git 기본 명령어와 GitHub 협업 흐름 정리 |
+
+## 학습 기록
+
+### Python
+
+| 날짜 | 주제 | 파일 |
+|---|---|---|
+| 2026-09-05 | 슬라이싱, range | [slicing-range](python-basic/2026-09-05-slicing-range.py) |
+| 2026-09-06 | 소수 판별, 버블 정렬, 딕셔너리 리스트 정렬 | [prime-bubble-sort](python-basic/2026-09-06-prime-bubble-sort.py) |
+| 2026-09-07 | 함수, 가변 매개변수 | [functions](python-basic/2026-09-07-functions.py) |
+| 2026-09-08 | 리스트·딕셔너리 활용 실습 (성적 관리, 장바구니, 회원 등급) | [list-dict-practice](python-basic/2026-09-08-list-dict-practice.py) |
+| 2026-09-08 | 튜플과 함수 | [tuple-function](python-basic/2026-09-08-tuple-function.py) |
+| 2026-09-12 | 코딩 테스트: 문자열 문제 | [coding-test-strings](python-basic/2026-09-12-coding-test-strings.py) |
+| 2026-09-13 | 코딩 테스트: 그림 확대 | [coding-test-picture-zoom](python-basic/2026-09-13-coding-test-picture-zoom.py) |
+
+### 컴퓨터 구조 · 운영체제
+
+| 챕터 | 날짜 | 주제 | 파일 |
+|---|---|---|---|
+| 01 | 2026-09-19 | 컴퓨터 구조를 알아야 하는 이유, 컴퓨터 구조의 큰 그림 | [ch01](computer-architecture-os/2026-09-19-ch01-computer-architecture-overview.md) |
+| 02 | 2026-09-20 | 0과 1로 숫자·문자 표현하기 | [ch02](computer-architecture-os/2026-09-20-ch02-data-representation.md) |
+| 03 | 2026-09-23 | 소스 코드와 명령어, 명령어의 구조 | [ch03](computer-architecture-os/2026-09-23-ch03-instructions.md) |
+| 04 | 2026-09-26 | ALU와 제어장치, 레지스터, 명령어 사이클과 인터럽트 | [ch04](computer-architecture-os/2026-09-26-ch04-alu-control-unit.md) |
+| 05-1 | 2026-09-15 | 빠른 CPU를 위한 설계 기법 (클럭, 코어, 스레드) | [ch05-1](computer-architecture-os/2026-09-15-ch05-cpu-performance-design.md) |
+| 05-2 | 2026-09-16 | 명령어 병렬 처리 기법 (파이프라인과 위험) | [ch05-2](computer-architecture-os/2026-09-16-ch05-instruction-pipeline.md) |
+| 06 | 2026-09-17 | RAM의 특성과 종류 | [ch06](computer-architecture-os/2026-09-17-ch06-memory-ram.md) |
+| 07 | 2026-09-18 | 다양한 보조기억장치 | [ch07](computer-architecture-os/2026-09-18-ch07-secondary-storage.md) |
+| 08 | 2026-09-27 | 장치 컨트롤러와 드라이버, 다양한 입출력 방법 | [ch08](computer-architecture-os/2026-09-27-ch08-io-devices.md) |
+| 09 | 2026-09-28 | 운영체제를 알아야 하는 이유, 운영체제의 큰 그림 | [ch09](computer-architecture-os/2026-09-28-ch09-operating-system-basics.md) |
+| 10 | 2026-10-01 | 프로세스 개요, 상태와 계층 구조, 스레드 | [ch10](computer-architecture-os/2026-10-01-ch10-process.md) |
+| 11 | 2026-10-06 | CPU 스케줄링 개요 | [ch11](computer-architecture-os/2026-10-06-ch11-cpu-scheduling.md) |
+
+### SQL
+
+| 날짜 | 주제 | 파일 |
+|---|---|---|
+| 2026-09-14 | MySQL과 데이터베이스, RDBMS, PK·FK, ERD, 기본 SELECT 문 | [mysql-basics](sql/2026-09-14-mysql-basics.md) |
+
+### LLM
+
+| 날짜 | 주제 | 파일 |
+|---|---|---|
+| 2026-10-12 | RAG란 무엇이고 왜 필요한가 (LLM의 환각 문제) | [rag-concept](llm/2026-10-12-rag-concept.md) |
+| 2026-10-13 | LCEL 파이프라인으로 RAG 챗봇 만들기 | [rag-chatbot-lcel](llm/2026-10-13-rag-chatbot-lcel.md) |
+
+### Git · GitHub
+
+| 날짜 | 주제 | 파일 |
+|---|---|---|
+| 2026-09-14 | Git & GitHub 정리 (PDF) | [git-github-summary](git-github/2026-09-14-git-github-summary.pdf) |
+
+## 파일 작성 규칙
+
+- 파일명: `YYYY-MM-DD-핵심-키워드.md` (영문 소문자, 하이픈 구분)
+- 교재 기반 학습은 챕터 번호를 키워드 앞에 붙임 (예: `2026-10-06-ch11-cpu-scheduling.md`)
+- 새 분야를 시작하면 폴더를 만들고 이 README의 표에 추가
