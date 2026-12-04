@@ -11,6 +11,7 @@
 | 컴퓨터 구조 · 운영체제 | [computer-architecture-os](computer-architecture-os) | CPU, 메모리, 입출력, 프로세스, CPU 스케줄링 |
 | SQL | [sql](sql) | MySQL, 관계형 데이터베이스, 기본 SELECT 문 |
 | LLM | [llm](llm) | RAG 개념, LangChain LCEL 기반 RAG 챗봇 |
+| FastAPI | [fastapi](fastapi) | 회원 관리 API, 계층 분리 구조, SQLAlchemy ORM |
 | Git · GitHub | [git-github](git-github) | Git 기본 명령어와 GitHub 협업 흐름 정리 |
 
 ## 학습 기록
@@ -56,6 +57,14 @@
 |---|---|---|
 | 2026-10-12 | RAG란 무엇이고 왜 필요한가 (LLM의 환각 문제) | [rag-concept](llm/2026-10-12-rag-concept.md) |
 | 2026-10-13 | LCEL 파이프라인으로 RAG 챗봇 만들기 | [rag-chatbot-lcel](llm/2026-10-13-rag-chatbot-lcel.md) |
+
+### FastAPI
+
+| 날짜 | 주제 | 파일 |
+|---|---|---|
+| 2026-12-01 | 회원 관리 v1 — SQL 직접 작성, bcrypt, Jinja2 | [member-management-v1](fastapi/member-management/2026-12-01-member-management-v1.md) |
+| 2026-12-01 | 회원 관리 v2 — 실무형 프로젝트 구조, 의존성 주입 | [member-management-v2](fastapi/member-management/2026-12-01-member-management-v2.md) |
+| 2026-12-02 | SQLAlchemy ORM 기초 | [database-orm](fastapi/member-management/2026-12-02-database-orm.md) |
 
 ### Git · GitHub
 
