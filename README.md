@@ -12,6 +12,7 @@
 | SQL | [sql](sql) | MySQL, 관계형 데이터베이스, 기본 SELECT 문 |
 | LLM | [llm](llm) | RAG 개념, LangChain LCEL 기반 RAG 챗봇 |
 | FastAPI | [fastapi](fastapi) | 회원 관리 API, 계층 분리 구조, SQLAlchemy ORM |
+| 쓰레드 · 비동기 | [thread](thread) | asyncio, threading, Lock, GIL, ThreadPoolExecutor, Queue, FastAPI 동시성 |
 | Git · GitHub | [git-github](git-github) | Git 기본 명령어와 GitHub 협업 흐름 정리 |
 
 ## 학습 기록
@@ -66,6 +67,19 @@
 | 2026-12-01 | 회원 관리 v2 — 실무형 프로젝트 구조, 의존성 주입 | [member-management-v2](fastapi/member-management/2026-12-01-member-management-v2.md) |
 | 2026-12-02 | SQLAlchemy ORM 기초 | [database-orm](fastapi/member-management/2026-12-02-database-orm.md) |
 
+### 쓰레드 · 비동기
+
+| 순서 | 날짜 | 주제 | 파일 |
+|---|---|---|---|
+| 1 | 2026-12-07 | 비동기(async) 기초 — 코루틴, await, 이벤트 루프 | [async-await-basics](thread/2026-12-07-01-async-await-basics.md) |
+| 2 | 2026-12-07 | 프로세스와 쓰레드 — 메모리 구조와 상태 전이 | [process-vs-thread](thread/2026-12-07-02-process-vs-thread.md) |
+| 3 | 2026-12-07 | 쓰레드 기본 — start · join · 인자 · 데몬 | [thread-basics](thread/2026-12-07-03-thread-basics.md) |
+| 4 | 2026-12-07 | 경쟁 상태와 Lock | [race-condition-lock](thread/2026-12-07-04-race-condition-lock.md) |
+| 5 | 2026-12-07 | GIL과 ThreadPoolExecutor | [gil-threadpool-executor](thread/2026-12-07-05-gil-threadpool-executor.md) |
+| 6 | 2026-12-08 | Queue — 생산자 · 소비자 패턴 | [queue-producer-consumer](thread/2026-12-08-06-queue-producer-consumer.md) |
+| 7 | 2026-12-08 | FastAPI와 쓰레드 — def vs async def 직접 측정 | [fastapi-def-vs-async-def](thread/2026-12-08-07-fastapi-def-vs-async-def.md) |
+| 8 | 2026-12-08 | 종합 과제 — 한정 수량 주문 처리 | [limited-stock-order-system](thread/2026-12-08-08-limited-stock-order-system.md) |
+
 ### Git · GitHub
 
 | 날짜 | 주제 | 파일 |
@@ -76,4 +90,5 @@
 
 - 파일명: `YYYY-MM-DD-핵심-키워드.md` (영문 소문자, 하이픈 구분)
 - 교재 기반 학습은 챕터 번호를 키워드 앞에 붙임 (예: `2026-10-06-ch11-cpu-scheduling.md`)
+- 같은 날 여러 파트로 나눈 정리는 순서 번호를 키워드 앞에 붙임 (예: `2026-12-07-01-async-await-basics.md`)
 - 새 분야를 시작하면 폴더를 만들고 이 README의 표에 추가
