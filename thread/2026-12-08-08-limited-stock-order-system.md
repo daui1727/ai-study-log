@@ -3,6 +3,7 @@
 > **학습일** 2026-12-08 (과제)
 > **키워드** `ThreadPoolExecutor` `as_completed` `Lock` `임계 구역 최소화` `재고 예약` `선착순` `원자적 UPDATE`
 > **이전 글** [FastAPI와 쓰레드 — def vs async def 실측](2026-12-08-07-fastapi-def-vs-async-def.md)
+> **다음 글** [asyncio.Queue — 코루틴으로 만드는 생산자 · 소비자](2026-12-08-09-asyncio-queue-producer-consumer.md)
 
 ## 1. 과제 내용
 

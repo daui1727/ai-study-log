@@ -4,6 +4,7 @@
 > **키워드** `queue.Queue` `put` `get` `task_done` `join` `생산자·소비자` `종료 신호(None)` `블로킹 대기`
 > **이전 글** [GIL과 ThreadPoolExecutor](2026-12-07-05-gil-threadpool-executor.md)
 > **다음 글** [FastAPI와 쓰레드 — def vs async def 실측](2026-12-08-07-fastapi-def-vs-async-def.md)
+> **함께 보기** [asyncio.Queue — 코루틴으로 만드는 생산자 · 소비자](2026-12-08-09-asyncio-queue-producer-consumer.md)
 
 ## 1. 학습 목표
 

@@ -79,6 +79,7 @@
 | 6 | 2026-12-08 | Queue — 생산자 · 소비자 패턴 | [queue-producer-consumer](thread/2026-12-08-06-queue-producer-consumer.md) |
 | 7 | 2026-12-08 | FastAPI와 쓰레드 — def vs async def 직접 측정 | [fastapi-def-vs-async-def](thread/2026-12-08-07-fastapi-def-vs-async-def.md) |
 | 8 | 2026-12-08 | 종합 과제 — 한정 수량 주문 처리 | [limited-stock-order-system](thread/2026-12-08-08-limited-stock-order-system.md) |
+| 9 | 2026-12-08 | asyncio.Queue — 코루틴으로 만드는 생산자 · 소비자 | [asyncio-queue-producer-consumer](thread/2026-12-08-09-asyncio-queue-producer-consumer.md) |
 
 ### Git · GitHub
 

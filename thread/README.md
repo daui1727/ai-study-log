@@ -20,6 +20,8 @@ Queue         Lock 내장 대기열로 쓰레드끼리 일 주고받기         
 FastAPI       def → 쓰레드 풀(40개) / async def → 이벤트 루프   (실습 07)
  ↓
 종합 과제      쓰레드 풀 + Lock, Lock 범위 최소화               (실습 08)
+ ↓
+asyncio.Queue  코루틴끼리 일 주고받기, maxsize · cancel()      (실습 10)
 ```
 
 ## 학습 목록
@@ -34,6 +36,7 @@ FastAPI       def → 쓰레드 풀(40개) / async def → 이벤트 루프   (�
 | 6 | 2026-12-08 | Queue — 생산자 · 소비자 패턴 (과제) | `queue.Queue`, `put` / `get`, `task_done` + `join`, 종료 신호 | [정리 보기](2026-12-08-06-queue-producer-consumer.md) |
 | 7 | 2026-12-08 | FastAPI와 쓰레드 — def vs async def 직접 측정 (과제) | AnyIO 워커 쓰레드, 이벤트 루프, 블로킹 | [정리 보기](2026-12-08-07-fastapi-def-vs-async-def.md) |
 | 8 | 2026-12-08 | 종합 과제 — 한정 수량 주문 처리 (과제) | 쓰레드 풀 + Lock, 재고 예약, Lock 범위 최소화 | [정리 보기](2026-12-08-08-limited-stock-order-system.md) |
+| 9 | 2026-12-08 | asyncio.Queue — 코루틴으로 만드는 생산자 · 소비자 | `asyncio.Queue(maxsize)`, `create_task`, `cancel()`, `gather(return_exceptions=True)` | [정리 보기](2026-12-08-09-asyncio-queue-producer-consumer.md) |
 
 ## 실습 결과 요약
 
@@ -47,6 +50,7 @@ FastAPI       def → 쓰레드 풀(40개) / async def → 이벤트 루프   (�
 | 06 | 주문 9개, 요리사(소비자) 3명, 0.3초씩 | **0.90초** (3명이 3개씩) |
 | 07 | 1초 대기 요청 5개 동시 : `def` / `async def + time.sleep` / `async def + await` | 1.69초 / **5.45초** / 1.53초 |
 | 08 | 재고 15개 · 주문 20건 : Lock 넓게 / Lock 없음 / Lock 좁게 | 2.66초 · 재고 0 / 0.82초 · 재고 **-4** / **0.65초 · 재고 0** |
+| 10 | 메일 6통, 워커(코루틴) 3개, 0.3초씩 : `await asyncio.sleep` vs `time.sleep` | **0.61초** (쓰레드 1개) / 1.80초 |
 
 ## 사용 환경
 
