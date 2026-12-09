@@ -13,6 +13,7 @@
 | LLM | [llm](llm) | RAG 개념, LangChain LCEL 기반 RAG 챗봇 |
 | FastAPI | [fastapi](fastapi) | 회원 관리 API, 계층 분리 구조, SQLAlchemy ORM |
 | 쓰레드 · 비동기 | [thread](thread) | asyncio, threading, Lock, GIL, ThreadPoolExecutor, Queue, FastAPI 동시성 |
+| FrontEnd | [FrontEnd](FrontEnd) | HTML 문서 구조, 기본 태그, 시맨틱 태그, 블록 · 인라인 요소, 표, 멀티미디어, 폼 |
 | Git · GitHub | [git-github](git-github) | Git 기본 명령어와 GitHub 협업 흐름 정리 |
 
 ## 학습 기록
@@ -80,6 +81,14 @@
 | 7 | 2026-12-08 | FastAPI와 쓰레드 — def vs async def 직접 측정 | [fastapi-def-vs-async-def](thread/2026-12-08-07-fastapi-def-vs-async-def.md) |
 | 8 | 2026-12-08 | 종합 과제 — 한정 수량 주문 처리 | [limited-stock-order-system](thread/2026-12-08-08-limited-stock-order-system.md) |
 | 9 | 2026-12-08 | asyncio.Queue — 코루틴으로 만드는 생산자 · 소비자 | [asyncio-queue-producer-consumer](thread/2026-12-08-09-asyncio-queue-producer-consumer.md) |
+
+### FrontEnd
+
+| 순서 | 날짜 | 주제 | 파일 |
+|---|---|---|---|
+| 1 | 2026-12-09 | HTML 기초 1 — 문서 구조와 기본 태그 | [html-structure-basic-tags](FrontEnd/html/2026-12-09-01-html-structure-basic-tags.md) |
+| 2 | 2026-12-09 | HTML 기초 2 — 시맨틱 태그, 블록 vs 인라인, 표 | [html-semantic-table](FrontEnd/html/2026-12-09-02-html-semantic-table.md) |
+| 3 | 2026-12-09 | HTML 기초 3 — 이미지 · 멀티미디어와 폼 | [html-media-form](FrontEnd/html/2026-12-09-03-html-media-form.md) |
 
 ### Git · GitHub
 
