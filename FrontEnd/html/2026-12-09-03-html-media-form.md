@@ -1,16 +1,17 @@
 # HTML 기초 3 — 이미지 · 멀티미디어와 폼(form)
 
-> **학습일** 2026-12-09
-> **키워드** `상대 경로` `img` `alt` `figure` `반응형 이미지` `loading="lazy"` `audio` `video` `autoplay` `muted` `iframe` `form` `GET` `POST` `name` `input type` `radio` `checkbox` `select` `textarea` `fieldset` `placeholder` `required` `pattern` `enctype` `:focus` `box-sizing`
+> **학습일** 2026-12-09 (2026-12-10 보충)
+> **키워드** `절대 경로` `상대 경로` `img` `alt` `figure` `반응형 이미지` `loading="lazy"` `a href` `target` `mailto:` `audio` `video` `preload` `autoplay` `muted` `iframe` `form` `GET` `POST` `name` `input type` `radio` `checkbox` `select` `textarea` `fieldset` `placeholder` `required` `pattern` `enctype` `:focus` `box-sizing`
 
 ## 1. 학습 목표
 
-- 이미지 · 소리 · 영상 파일을 폴더로 정리하고 **상대 경로**로 불러온다.
+- 이미지 · 소리 · 영상 파일을 폴더로 정리하고, 절대 경로와 비교해 **상대 경로**를 쓰는 이유를 설명한다.
+- `a` 태그로 다른 페이지 · 같은 페이지의 특정 위치 · 이메일 · 전화로 연결한다.
 - `audio` · `video`의 주요 속성과 자동 재생 규칙을 이해하고, `iframe`으로 다른 페이지를 끼워 넣는다.
 - 폼이 값을 **어디로(`action`)**, **어떻게(`method`)**, **어떤 이름으로(`name`)** 보내는지 설명한다.
 - 입력할 값에 맞는 입력 요소를 고르고, 브라우저 입력 검사(`required`, `pattern` …)를 사용한다.
 
-## 2. 상대 경로
+## 2. 절대 경로 vs 상대 경로
 
 ```
 step_06/01/
@@ -22,16 +23,20 @@ step_06/01/
     └── chime.mp3
 ```
 
-| 경로 | 뜻 |
-| --- | --- |
-| `fox.jpg` | 같은 폴더의 파일 |
-| `images/fox.jpg` | 같은 폴더 안 `images` 폴더의 파일 |
-| `../fox.jpg` | 한 단계 **위** 폴더의 파일 |
-| `https://...` | 인터넷 주소 (절대 경로) |
+| 구분 | 경로 | 뜻 |
+| --- | --- | --- |
+| 상대 | `fox.jpg` = `./fox.jpg` | 같은 폴더의 파일 (`./`는 "현재 폴더") |
+| 상대 | `images/fox.jpg` | 같은 폴더 안 `images` 폴더의 파일 |
+| 상대 | `../fox.jpg` | 한 단계 **위** 폴더의 파일 |
+| 절대 | `https://example.com/fox.jpg` | 프로토콜부터 전체 주소. 다른 사이트의 파일도 가리킬 수 있다 |
+| 절대 | `/images/fox.jpg` | `/`로 시작하면 **사이트 루트**부터. 앞에 현재 도메인이 자동으로 붙는다 |
+| 절대 | `C:\...\fox.jpg` | 내 PC의 파일 경로. **웹에 올리면 다른 사람 컴퓨터에는 없는 경로**라 쓰면 안 된다 |
 
 - 상대 경로는 **현재 HTML 파일의 위치가 기준**이다. 폴더 이름을 바꾸거나 파일을 옮기면 경로도 고쳐야 한다.
+- 절대 경로는 원본 파일이 사라지거나 프로젝트 폴더를 통째로 옮기면 하나하나 고쳐야 한다 → **내 프로젝트 안의 파일은 상대 경로**, 외부 리소스만 `https://` 절대 경로로 쓴다.
+- `/`로 시작하는 경로는 서버(FastAPI 등)로 띄웠을 때 기준이 된다. HTML 파일을 더블클릭해 열면(`file://`) `/`가 **C 드라이브 루트**를 가리켜서 깨진다.
 
-## 3. 이미지
+## 3. 이미지와 링크
 
 ```html
 <!-- 사진 + 설명을 하나로 묶기 -->
@@ -54,6 +59,7 @@ step_06/01/
 | `src` | 이미지 경로 (상대 경로 또는 인터넷 주소) |
 | `alt` | 이미지를 볼 수 없을 때 대신 읽히는 설명 (화면낭독기, 로딩 실패). **필수** |
 | `title` | 마우스를 올리면 나오는 말풍선 |
+| `width` · `height` | 단위 없이 **숫자만** 쓰고 픽셀(px)로 해석된다. `%` 같은 다른 단위가 필요하면 CSS로 준다 |
 | `width`만 지정 | 높이는 원본 비율대로 자동 계산. 원본 비율과 다르게 둘 다 주면 **찌그러진다** |
 | `figure` / `figcaption` | "이 설명은 이 사진의 것"이라는 관계를 표시 (`div`는 의미가 없음) |
 | `a` 안의 `img` | 이미지가 링크가 됨. `target="_blank"`는 새 탭 |
@@ -71,10 +77,44 @@ img {
 - `width="1200"`으로 크게 지정해도 화면이 좁으면 화면 폭에 맞춰 줄어든다.
 - `width` · `height`를 HTML에 적어 두면 이미지가 로딩되기 전에 자리를 미리 잡아서 화면이 덜컹거리지 않는다.
 
+### 하이퍼링크 `a` 더 알아보기
+
+```html
+<a href="inner.html">다른 페이지로 이동</a>                  <!-- 같은 폴더의 다른 페이지 (상대 경로) -->
+<a href="https://developer.mozilla.org" target="_blank">MDN 새 탭으로 열기</a>
+
+<a href="#menu">메뉴로 이동</a>                              <!-- # + id : 같은 페이지의 특정 위치 -->
+<section id="menu">...</section>                             <!-- 클릭하면 이 요소 위치로 스크롤 -->
+
+<a href="mailto:hello@example.com">이메일 보내기</a>         <!-- 메일 앱이 열림 -->
+<a href="tel:010-1234-5678">전화 걸기</a>                    <!-- 휴대폰에서 전화 앱이 열림 -->```
+
+| `href` 값 | 연결 대상 |
+| --- | --- |
+| `inner.html`, `../index.html` | 내 사이트의 다른 페이지 (상대 경로) |
+| `https://...` | 다른 사이트 (절대 경로) |
+| `#아이디` | 같은 페이지 안에서 `id`가 같은 요소 위치 (프래그먼트). `page.html#menu`처럼 다른 페이지의 특정 위치도 가능 |
+| `mailto:주소` / `tel:번호` | 이메일 쓰기 / 전화 걸기 |
+
+| `target` 값 | 어디에 열리나 |
+| --- | --- |
+| `_self` | 현재 탭 (**기본값**) |
+| `_blank` | 새 탭 (사용자 설정에 따라 새 창) |
+| `_parent` / `_top` | `iframe` 안의 링크일 때 바깥(부모) 창 / 가장 바깥 창에서 열기. 부모가 없으면 `_self`와 같다 |
+
+- `href`에 `#`을 쓰는 링크는 **목차 · "맨 위로" 버튼 · 본문 바로가기(접근성)** 에 많이 쓴다.
+- `mailto:`에 실제 개인 이메일을 적으면 크롤러가 수집해 스팸이 올 수 있다 → 공개 페이지에는 공용 · 문의용 주소를 쓴다.
+
 ## 4. 소리 · 영상 · iframe
 
 ```html
 <audio src="media/chime.mp3" controls></audio>
+
+<!-- audio 도 source 로 여러 형식 준비 가능 -->
+<audio controls preload="metadata">
+  <source src="media/chime.ogg" type="audio/ogg">
+  <source src="media/chime.mp3" type="audio/mpeg">
+</audio>
 
 <video src="media/sample.mp4" controls width="480" poster="media/poster.jpg"></video>
 
@@ -97,6 +137,8 @@ img {
 | `autoplay` | 페이지가 열리면 바로 재생 |
 | `muted` | 음소거. **소리 있는 자동 재생은 브라우저가 막기 때문에 `autoplay`에는 `muted`가 필요** |
 | `playsinline` | 아이폰에서 전체 화면으로 바뀌지 않고 제자리에서 재생 |
+| `preload` | 페이지를 열 때 미리 불러올 양. `auto`(전부, 대부분의 기본값) · `metadata`(길이 · 크기 정보만) · `none`(재생할 때까지 안 받음) |
+| `width` / `height` (video) | 플레이어 크기. 하나만 주면 나머지는 영상 비율대로 계산 |
 | `<source type>` | 형식별 파일 후보. 브라우저마다 지원 형식이 달라서 여러 개 준비 |
 | `iframe title` | 화면낭독기가 "이 창이 무엇인지" 읽는 설명. 끼워 넣은 페이지는 자기 CSS를 따로 가진다 |
 
@@ -124,6 +166,22 @@ img {
 - 값을 실제로 받아서 처리하려면 **서버**가 필요하다 (FastAPI에서 `Form(...)`으로 받음).
 - 개발자 도구 Network 탭에서 요청 방식(GET / POST)과 보낸 값을 확인할 수 있다.
 
+### label 을 연결하는 두 가지 방법
+
+```html
+<!-- ① for ↔ id 로 연결 (label 과 input 을 따로 배치할 수 있어 가장 많이 씀) -->
+<label for="username">이름</label>
+<input type="text" id="username" name="username">
+
+<!-- ② label 안에 input 을 넣기 (id 가 없어도 연결됨) -->
+<label>
+  이름
+  <input type="text" name="username">
+</label>
+```
+
+- 어느 방법이든 **글자를 눌러도 입력창이 선택**되고, 화면낭독기가 입력창 이름을 읽어 준다 → 웹 접근성.
+
 ## 6. 입력 요소 고르기
 
 ### input type
@@ -136,9 +194,15 @@ img {
 | `url` / `search` | 웹 주소 / 검색어 | url은 `https://` 형식 검사 |
 | `number` | 숫자 | `min` · `max` · `step` · `value`(기본값) |
 | `date` / `time` | 날짜 / 시간 | 달력 · 시간 선택기. 값은 `2026-12-09`, `09:30` 형식 |
+| `month` / `week` / `datetime-local` | 연월 / 주 / 날짜+시간 | `min` · `max`로 고를 수 있는 범위 제한 |
 | `range` / `color` | 슬라이더 / 색 선택 | 색 값은 `#7c3aed` 같은 색 코드 |
 | `file` | 파일 첨부 | `accept="image/*"`, `multiple` |
-| `hidden` | 숨은 값 | 화면에 안 보이지만 함께 전송 |
+| `hidden` | 숨은 값 | 화면에 안 보이지만 함께 전송 (예 : 가입 경로 `name="source" value="google"`) |
+| `submit` / `reset` / `button` | 버튼 | `<input type="submit" value="제출">` 처럼 **`value`가 버튼 글자**. 빈 요소라 닫는 태그가 없다 |
+| `image` | 이미지 제출 버튼 | `<input type="image" src="btn.png" alt="제출">`. 이미지라서 `alt`가 필요 |
+
+- 브라우저마다 지원하는 `type`이 조금씩 다르다 → [Can I use](https://caniuse.com/)에서 확인한다. 지원하지 않는 `type`은 `text`로 보인다.
+- 버튼은 `input`보다 `<button>`을 더 많이 쓴다 → 태그 사이에 글자 · 아이콘 등 **내용을 자유롭게** 넣을 수 있기 때문이다.
 
 ```html
 <label for="phone">전화번호</label>
@@ -207,6 +271,7 @@ img {
 | `pattern` | 정규식 형식. `title`이 안내 말풍선에 함께 보임 |
 | `readonly` | 수정 불가, **값은 전송됨** |
 | `disabled` | 비활성화, **값이 전송되지 않음** |
+| `autofocus` | 페이지가 열리면 이 칸에 바로 커서가 놓임 (검색창 등). 페이지에 하나만 쓴다 |
 
 ```css
 input:invalid { border: 2px solid #e11d48; }   /* 검사 실패 → 빨간 테두리 */
@@ -265,8 +330,20 @@ button[type="reset"] { background-color: #9ca3af; }  /* 속성 선택자 : reset
 - `readonly` 칸은 주소창에 값이 있었고 `disabled` 칸은 없었다 → 화면에서는 둘 다 수정할 수 없지만 전송 여부가 다르다.
 - 종합 실습(카페 예약 폼)에서 `fieldset`으로 "예약자 정보 / 예약 내용"을 나누고, 필수 동의 체크박스에 `required`를 넣어 동의 없이 제출되지 않게 했다.
 
+### 강의 자료와 MDN을 비교하며 바로잡은 점
+
+| 헷갈린 내용 | 바로잡은 내용 |
+| --- | --- |
+| `img`의 `width` · `height`에 `%`를 쓸 수 있다 | HTML 속성은 **숫자(px)만**. `%`는 CSS `width: 50%`로 준다 |
+| `alt`는 필수가 아니다 | 표준에서는 사실상 **필수**. 장식용 이미지라도 `alt=""`(빈 값)를 써서 화면낭독기가 건너뛰게 한다 |
+| 크롬은 자동 재생을 지원하지 않는다 | 지원하지만 **소리 있는 자동 재생만 막는다** → `autoplay muted`면 재생된다 |
+| `<input type="button">클릭</button>` | `input`은 빈 요소라 닫는 태그가 없다 → `<input type="button" value="클릭">` 또는 `<button type="button">클릭</button>` |
+| `<radio name="">` | `radio`는 태그가 아니라 **`<input type="radio">`의 type 값**이다 |
+| 날짜 입력에 `type="datetime"` | 표준에서 빠졌다 → `datetime-local`을 쓴다 |
+
 ## 9. 다음 단계 · 연결된 학습
 
+- [HTML 기초 4](2026-12-10-04-html-head-web-standard-accessibility.md) : `head`에 넣는 요소(`link` · `script` · 오픈그래프)와 웹 표준 · 웹 접근성
 - **CSS** : `style` 속성과 `<style>` 태그로 맛본 꾸미기를 본격적으로 (선택자, 박스 모델, flex)
 - **JavaScript** : `type="button"` 버튼에 클릭 동작 연결, DOM 조작, `fetch`
 - [FastAPI 회원 관리 v1](../../fastapi/member-management/2026-12-01-member-management-v1.md) : 폼의 `name`을 `Form(...)` 매개변수로 받고, 서버에서 Pydantic으로 다시 검증한다.

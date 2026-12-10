@@ -13,7 +13,7 @@
 | LLM | [llm](llm) | RAG 개념, LangChain LCEL 기반 RAG 챗봇 |
 | FastAPI | [fastapi](fastapi) | 회원 관리 API, 계층 분리 구조, SQLAlchemy ORM |
 | 쓰레드 · 비동기 | [thread](thread) | asyncio, threading, Lock, GIL, ThreadPoolExecutor, Queue, FastAPI 동시성 |
-| FrontEnd | [FrontEnd](FrontEnd) | HTML 문서 구조, 기본 태그, 시맨틱 태그, 블록 · 인라인 요소, 표, 멀티미디어, 폼 |
+| FrontEnd | [FrontEnd](FrontEnd) | HTML 문서 구조, 기본 태그, 시맨틱 태그, 블록 · 인라인 요소, 표, 멀티미디어, 폼, head 메타데이터, 웹 표준 · 접근성 |
 | Git · GitHub | [git-github](git-github) | Git 기본 명령어와 GitHub 협업 흐름 정리 |
 
 ## 학습 기록
@@ -89,6 +89,7 @@
 | 1 | 2026-12-09 | HTML 기초 1 — 문서 구조와 기본 태그 | [html-structure-basic-tags](FrontEnd/html/2026-12-09-01-html-structure-basic-tags.md) |
 | 2 | 2026-12-09 | HTML 기초 2 — 시맨틱 태그, 블록 vs 인라인, 표 | [html-semantic-table](FrontEnd/html/2026-12-09-02-html-semantic-table.md) |
 | 3 | 2026-12-09 | HTML 기초 3 — 이미지 · 멀티미디어와 폼 | [html-media-form](FrontEnd/html/2026-12-09-03-html-media-form.md) |
+| 4 | 2026-12-10 | HTML 기초 4 — head 메타데이터, 오픈그래프, 웹 표준과 접근성 | [html-head-web-standard-accessibility](FrontEnd/html/2026-12-10-04-html-head-web-standard-accessibility.md) |
 
 ### Git · GitHub
 
