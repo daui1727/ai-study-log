@@ -37,10 +37,11 @@ JS      (예정) DOM 조작, 이벤트, fetch
 | 표 | `<table>`, `<caption>`, `<tr>`, `<th scope>`, `<td colspan rowspan>`, `<thead>` · `<tbody>` · `<tfoot>` |
 | 이미지 | `<img src alt width height loading>`, `<figure>` · `<figcaption>` |
 | 멀티미디어 | `<audio controls>`, `<video controls poster autoplay muted loop>`, `<source type>`, `<iframe title>` |
-| 폼 | `<form action method enctype>`, `<label for>`, `<input type id name value>`, `<button type>` |
-| 폼 입력 | `<select>` · `<optgroup>` · `<option>`, `<datalist>`, `<textarea>`, `<fieldset>` · `<legend>` |
+| 폼 | `<form action method enctype>`, `<label for>`, `<input type id name value placeholder>`, `<button type>` |
+| 폼 입력 | `<select>` · `<optgroup>` · `<option>`, `<datalist>`, `<textarea rows cols>`, `<fieldset>` · `<legend>` |
 | 입력 검사 | `required`, `minlength` · `maxlength`, `min` · `max` · `step`, `pattern`, `readonly`, `disabled` |
 | 시맨틱 | `<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<aside>`, `<footer>` |
+| CSS 맛보기 | `<style>`, `background-image`, `display`, `:hover`, `:invalid` · `:valid`, `:focus` · `outline`, `box-sizing` |
 
 ## 사용 환경
 

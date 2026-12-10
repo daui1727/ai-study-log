@@ -1,7 +1,7 @@
 # HTML 기초 3 — 이미지 · 멀티미디어와 폼(form)
 
 > **학습일** 2026-12-09
-> **키워드** `상대 경로` `img` `alt` `figure` `반응형 이미지` `loading="lazy"` `audio` `video` `autoplay` `muted` `iframe` `form` `GET` `POST` `name` `input type` `radio` `checkbox` `select` `textarea` `fieldset` `required` `pattern` `enctype`
+> **키워드** `상대 경로` `img` `alt` `figure` `반응형 이미지` `loading="lazy"` `audio` `video` `autoplay` `muted` `iframe` `form` `GET` `POST` `name` `input type` `radio` `checkbox` `select` `textarea` `fieldset` `placeholder` `required` `pattern` `enctype` `:focus` `box-sizing`
 
 ## 1. 학습 목표
 
@@ -140,6 +140,14 @@ img {
 | `file` | 파일 첨부 | `accept="image/*"`, `multiple` |
 | `hidden` | 숨은 값 | 화면에 안 보이지만 함께 전송 |
 
+```html
+<label for="phone">전화번호</label>
+<input type="tel" id="phone" name="phone" placeholder="010-1234-5678">
+```
+
+- **`placeholder`** : 입력창이 비어 있을 때 흐리게 보이는 **입력 예시**. 값이 아니므로 전송되지 않는다.
+- 글자를 입력하면 사라지므로 **`label`을 대신할 수 없다** → 입력 중에 "이 칸이 무엇이었는지" 다시 볼 수 없고, 화면낭독기도 이름으로 제대로 읽지 못한다. `label`은 항상 쓰고, `placeholder`는 형식 예시로만 쓴다.
+
 ### 고르기 · 여러 줄 · 묶기
 
 ```html
@@ -164,7 +172,8 @@ img {
 </datalist>
 
 <!-- textarea : 여러 줄 입력 (닫는 태그 필요, 태그 사이 글자 = 초깃값) -->
-<textarea id="memo" name="memo" rows="4" maxlength="100"></textarea>
+<!-- rows="4" : 4줄 높이, cols="40" : 한 줄에 약 40글자 너비 -->
+<textarea id="memo" name="memo" rows="4" cols="40" maxlength="100" placeholder="예) 얼음 적게 주세요"></textarea>
 
 <!-- fieldset : 관련 입력 묶음, legend : 묶음의 제목 (radio 그룹의 '질문') -->
 <fieldset>
@@ -218,6 +227,30 @@ input:valid   { border: 2px solid #16a34a; }   /* 검사 통과 → 초록 테�
 
 - 파일은 주소에 붙일 수 없으므로 **`method="post"` + `enctype="multipart/form-data"`** 가 둘 다 필요하다.
 - `form` 안의 `button`은 `type`을 생략하면 **submit**이 된다 → 의도하지 않은 제출을 막으려면 `type`을 꼭 쓴다.
+
+### CSS로 폼 꾸미기 (종합 실습)
+
+```css
+.field label { display: block; }          /* 이름표를 입력창 위에 한 줄씩 */
+.field input, .field select, .field textarea {
+  width: 100%;
+  padding: 8px;
+  box-sizing: border-box;                 /* padding · border 를 width 100% 안에 포함 */
+}
+input:focus, select:focus, textarea:focus {
+  outline: 2px solid #7c3aed;             /* 지금 입력 중인 칸 강조 */
+}
+button[type="reset"] { background-color: #9ca3af; }  /* 속성 선택자 : reset 버튼만 회색 */
+```
+
+| 속성 · 선택자 | 효과 |
+| --- | --- |
+| `:focus` | 클릭하거나 Tab 키로 **선택된(입력 중인) 요소**에만 스타일 적용 |
+| `outline` | 테두리 바깥에 그리는 선. 자리를 차지하지 않아 레이아웃이 밀리지 않는다 |
+| `box-sizing: border-box` | `width: 100%`에 `padding`을 더해도 부모 밖으로 넘치지 않게 한다 (기본값 `content-box`는 넘침) |
+| `[type="reset"]` | 속성 값으로 요소를 고르는 선택자 |
+
+- 브라우저 기본 포커스 표시를 `outline: none`으로 지우기만 하면 **키보드 사용자가 현재 위치를 잃는다** → 지울 때는 다른 강조를 꼭 넣는다.
 
 ## 8. 실습에서 확인한 점
 

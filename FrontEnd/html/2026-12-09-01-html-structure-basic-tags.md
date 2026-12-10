@@ -1,7 +1,7 @@
 # HTML 기초 1 — 문서 구조와 기본 태그
 
 > **학습일** 2026-12-09
-> **키워드** `HTML` `CSS` `JavaScript` `태그` `요소` `속성` `<!DOCTYPE html>` `head` `body` `meta` `주석` `DOM` `Emmet` `h1~h6` `p` `br` `strong` `em` `ul` `ol` `dl`
+> **키워드** `HTML` `CSS` `JavaScript` `태그` `요소` `속성` `<!DOCTYPE html>` `head` `body` `meta` `주석` `DOM` `Emmet` `h1~h6` `p` `br` `strong` `em` `ul` `ol` `dl` `style` `background-image`
 
 ## 1. 학습 목표
 
@@ -133,6 +133,22 @@
 
 - `ul` · `ol`의 **직계 자식은 `li`만** 올 수 있고, `li` · `dt` · `dd`는 목록 밖에서 단독으로 쓸 수 없다.
 - `ol`의 번호는 코드에 적지 않으므로 항목을 추가 · 삭제해도 번호를 고칠 필요가 없다.
+
+### CSS 맛보기 — `<style>` 태그로 배경 넣기 (카페 메뉴판 실습)
+
+```html
+<head>
+  <style>                                   /* 이 페이지의 모양(CSS)을 정하는 곳 */
+    body {
+      background-image: url("paper.jpg");  /* 페이지 전체 배경에 이미지 깔기 */
+    }
+  </style>
+</head>
+```
+
+- `<style>`은 화면에 보이지 않는 설정이라 **`head` 안**에 둔다. 경로는 `img src`처럼 HTML 파일 위치 기준이다.
+- 이미지가 화면보다 작으면 **바둑판처럼 반복**된다 (`background-repeat`로 조절 → CSS에서 자세히).
+- 배경 이미지는 꾸미기용이라 `alt`가 없다 → 의미 있는 사진은 `img`, 장식은 CSS 배경으로 구분한다.
 
 ## 10. 실습에서 확인한 점
 
