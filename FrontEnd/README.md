@@ -4,6 +4,7 @@
 HTML은 46개의 작은 예제(문서 뼈대 → 기본 태그 → 의미와 개발자 도구 → 표 → 이미지 · 멀티미디어 → 폼)를 따라 하며 익혔고,
 강의 자료로 `head` 메타데이터 · 오픈그래프 · 웹 표준 · 웹 접근성을 보충했습니다.
 CSS는 57개의 작은 예제(선택자 → 박스 모델 → Flexbox → position → 가상 클래스 → 애니메이션)를 **CSS가 지워진 빈칸 파일에 직접 작성**하며 익혔습니다.
+JavaScript는 기본 문법(출력 → 변수 → 조건 → 배열 → 반복 → 함수 → 콜백 → 객체)을 **TODO 주석을 따라 직접 작성하고 콘솔로 확인**하며 익히고, 장바구니 계산기로 종합했습니다.
 
 ## 학습 흐름
 
@@ -30,6 +31,16 @@ CSS 6   움직임 — transition, transform, @keyframes · animation
  ↓
 실습    빈 파일에서 직접 만들기 — 페이지 뼈대(flex · gap), 블로그 페이지(풀다운 메뉴 · 리팩터링), 프로필 카드(position · animation + JS)
  ↓
+JS 1    출력 · 변수 · 자료형 — alert vs console.log, let · const, typeof, '10' + 5, 0.1 + 0.2
+ ↓
+JS 2    조건문 — if · else if 순서, === vs ==, && · ||, Date 범위, NaN
+ ↓
+JS 3    배열 · 반복문 — 인덱스 · length · push · includes, for · while · break, 누적
+ ↓
+JS 4    함수 · 콜백 · 객체 — 함수 선언 vs 표현식, 화살표 함수, filter · map, 객체 배열
+ ↓
+실습    장바구니 계산기 — 요구사항 → 문법 매핑, 함수 분리, filter · map, 삼항 연산자
+ ↓
 JS      (예정) DOM 조작, 이벤트, fetch
 ```
 
@@ -50,6 +61,11 @@ JS      (예정) DOM 조작, 이벤트, fetch
 | 11 | 2026-12-11 | CSS 실습 1 — Flexbox로 페이지 뼈대 만들기 | margin → `gap`, 고정 폭 → `flex: 1`, CSS 변수, flex 아이템은 직계 자식만 | [정리 보기](css/2026-12-11-07-css-layout-practice.md) |
 | 12 | 2026-12-11 | CSS 실습 2 — 블로그 페이지 만들기와 다시 고치기 | 초기화, `margin: 0 auto`, 풀다운 메뉴, `z-index`, 검색창, 1차 작성본 → 개선본 비교, float | [정리 보기](css/2026-12-11-08-css-blog-page.md) |
 | 13 | 2026-12-11 | CSS 실습 3 — 프로필 카드와 글리치 효과 | `overflow: hidden`, `object-fit`, 버튼 눌림 효과, `@keyframes`, `pointer-events`, JS `classList`로 상태 전환 | [정리 보기](css/2026-12-11-09-css-profile-card.md) |
+| 14 | 2026-12-14 | JavaScript 기초 1 — 출력, 변수와 자료형 | `alert` vs `console.log`, 템플릿 문자열, `const` 기본, `typeof`, `'10' + 5`, `0.1 + 0.2`, `Number.EPSILON` | [정리 보기](js/2026-12-14-01-js-output-variable-type.md) |
+| 15 | 2026-12-14 | JavaScript 기초 2 — 조건문과 논리 연산자 | `else if` 순서, `===` vs `==`, `&&` · `\|\|` · `%`, `getMonth() + 1`, `getDay()` vs `getDate()`, `NaN` | [정리 보기](js/2026-12-14-02-js-condition.md) |
+| 16 | 2026-12-14 | JavaScript 기초 3 — 배열과 반복문 | 인덱스 · `length - 1`, `push` · `includes`, `undefined` vs 에러, `?.`, 누적 변수, `break`, 별 트리 | [정리 보기](js/2026-12-14-03-js-array-loop.md) |
+| 17 | 2026-12-14 | JavaScript 기초 4 — 함수, 화살표 함수, 콜백, 객체 | 호이스팅, 화살표 함수 생략 규칙, `=> ({ })`, 콜백, `forEach` · `filter` · `map`, `this`, `obj[key]`, 객체 배열 | [정리 보기](js/2026-12-14-04-js-function-callback-object.md) |
+| 18 | 2026-12-14 | JavaScript 실습 — 장바구니 계산기 | 요구사항 → 문법 매핑, 설정 · 데이터 · 함수 · 흐름 분리, `filter` · `map`, 삼항 연산자, `toLocaleString`, `console.table` | [정리 보기](js/2026-12-14-05-js-cart-total.md) |
 
 ## 태그 치트시트
 
@@ -102,6 +118,38 @@ JS      (예정) DOM 조작, 이벤트, fetch
 | `transition` vs `animation` | 값이 바뀔 때 한 번 / 스스로 반복 |
 | `width` · `top` vs `transform` | 주변을 밀어냄 / 그려지는 모습만 바뀜 |
 
+## JavaScript 치트시트
+
+| 분류 | 코드 | 정리 |
+|---|---|---|
+| 출력 | `console.log(a, b)`, `` `문장 ${값}` ``, `console.table(배열)` | JS 1 · 실습 |
+| 변수 | `const`(기본), `let`(바뀔 때만), `typeof` | JS 1 |
+| 형 변환 | `Number('10')`, `parseInt('85')`, `Number.isNaN(x)` | JS 1 · 2 |
+| 숫자 | `Math.round()`, `toFixed(2)`(문자열!), `toLocaleString('ko-KR')` | JS 1 · 실습 |
+| 조건 | `if` · `else if` · `else`, `===` · `!==`, `&&` · `\|\|` · `!`, `조건 ? A : B` | JS 2 · 실습 |
+| 날짜 | `getFullYear()`, `getMonth() + 1`, `getDate()`, `getDay()`, `getHours()` | JS 2 |
+| 배열 | `arr[i]`, `arr.length`, `arr[arr.length - 1]`, `push`, `includes`, `?.` | JS 3 |
+| 반복 | `for (let i = 0; i < arr.length; i++)`, `while`, `break`, `continue` | JS 3 |
+| 함수 | `function f() {}`, `const f = () => {}`, `x => x * 2`, `() => ({ })` | JS 4 |
+| 콜백 | `forEach`, `filter`, `map`, `setTimeout(f, ms)` | JS 4 · 실습 |
+| 객체 | `{ 키: 값 }`, `obj.key` · `obj[key]`, 메서드 · `this`, `for (const key in obj)` | JS 4 |
+
+### 헷갈리는 짝 한 번에 보기 (JS)
+
+| 짝 | 구분 기준 |
+|---|---|
+| `alert` vs `console.log` | 화면을 멈춤 / 멈추지 않음 · 디버깅용 |
+| `let` vs `const` | 다시 대입 가능 / 불가 — 기본은 `const` |
+| `'10' + 5` vs `'10' - 5` | `+`만 문자열 연결(`'105'`) / 나머지는 숫자 계산(`5`) |
+| `==` vs `===` | 자료형을 바꿔 비교 / 자료형까지 비교 — 항상 `===` |
+| `getDay()` vs `getDate()` | 요일 0 ~ 6 / 날짜 1 ~ 31 |
+| `arr[10]` vs `arr[10].length` | `undefined`(에러 아님) / TypeError |
+| `break` vs `continue` | 반복 끝 / 이번 회차만 건너뜀 |
+| `function` 선언 vs `const` 함수 | 선언 전 호출 가능(호이스팅) / 불가 |
+| `f` vs `f()` | 함수 자체(콜백으로 넘김) / 실행한 결과 |
+| `filter` vs `map` | 조건에 맞는 요소만(길이 ≤) / 바꾼 값(길이 =) |
+| `obj.key` vs `obj[key]` | 이름이 'key'인 속성 / 변수 key에 담긴 이름의 속성 |
+
 ## 사용 환경
 
 | 구분 | 내용 |
@@ -143,3 +191,24 @@ CSS는 문법이 단순한 대신 **"왜 이렇게 보이지?"** 를 스스로 �
 - 블로그 페이지에 `@media`를 넣어 휴대폰 폭에서는 사이드바가 본문 아래로 내려가게 만든다.
 - FastAPI 메모앱 템플릿의 CSS를 읽으며 이번에 배운 속성이 어디에 쓰였는지 찾아본다.
 - 반응형은 모바일 화면부터 만들고 `min-width`로 넓혀 가는 방식으로 연습한다.
+
+## JavaScript를 공부하며 정한 방법
+
+CSS는 틀리면 화면이 이상해 보이기라도 하지만, JS는 **틀린 값이 조용히 흘러가다가** 나중에 엉뚱한 곳에서 문제가 된다 (`'10' + 5`, `undefined`, `NaN`).
+첫날 실습에서 실제로 틀린 부분들을 돌아보며 아래처럼 정리했다.
+
+| 방법 | 실천 | 이유 · 실제 사례 |
+|---|---|---|
+| **식으로 옮기기 전에 숫자 하나로 손계산** | 요구사항 문장을 코드로 쓰기 전에, 예시 값으로 기대 결과를 먼저 적는다 | 결제 금액을 `(price + price) * TAX_RATE`로 써서 33000 대신 6000이 나왔다. 30000 + 3000 = 33000을 먼저 적었다면 바로 보였다 ([기초 1](js/2026-12-14-01-js-output-variable-type.md)) |
+| **완성 기준과 한 줄씩 대조** | 금액만 보지 말고 출력의 **라벨과 의미**까지 비교한다 | 장바구니에서 금액은 다 맞았지만 '품절 제외 개수'에 남은 상품 수(3)를 찍었다. 기준은 빠진 수(1) ([실습](js/2026-12-14-05-js-cart-total.md)) |
+| **비슷한 API는 범위를 표로** | `getMonth` · `getDate` · `getDay` · `getHours`처럼 이름이 비슷한 것은 반환값 범위를 한 표에 정리한다 | `getHours()`에도 +1이 필요하다고 잘못 메모했다. +1은 `getMonth()`만 ([기초 2](js/2026-12-14-02-js-condition.md)) |
+| **콘솔에서 경계값 실험** | `cart[10]`, `NaN === NaN`, `0.1 + 0.2`처럼 "이상한 입력"을 일부러 넣어 본다 | 에러가 나는지, 조용히 `undefined`가 되는지 알아야 방어 코드를 쓸 수 있다 |
+| **과제를 한 단계 더 변형** | 별 삼각형 → 가운데 트리, `[32, 103]` → 3단 중첩 배열, 함수 하나를 세 가지 문법으로 | 정답을 맞힌 뒤 조건을 바꿔 보면 원리를 이해했는지 확인된다 |
+| **요구사항 → 문법 표 먼저** | 종합 실습에서 요구사항마다 쓸 문법을 표로 먼저 매핑한 뒤 코딩했다 | 빈 파일 앞에서 막히는 것은 문법을 몰라서가 아니라 문제를 쪼개지 못해서다 |
+| **백엔드 지식과 연결** | `console.log` ↔ `print`, 객체 배열 ↔ API 응답 JSON, 함수 분리 ↔ 계층 분리, `setTimeout` ↔ 이벤트 루프 | 이미 아는 개념에 붙이면 새 문법이 빨리 자리 잡는다 |
+
+### 다음에 해 볼 것
+
+- 아직 작성하지 않은 06 함수 · 07 콜백 · 08 객체 실습 파일을 풀어 개념을 다시 다진다.
+- `for` + 누적으로 쓴 `subtotal`을 `reduce`로 바꿔 보고, 둘 중 어느 쪽이 읽기 쉬운지 비교한다.
+- DOM 단원에서 장바구니를 콘솔이 아닌 화면 `<table>`에 그리고, 등급 `<select>`가 바뀌면 다시 계산한다.

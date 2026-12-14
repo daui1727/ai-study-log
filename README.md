@@ -13,7 +13,7 @@
 | LLM | [llm](llm) | RAG 개념, LangChain LCEL 기반 RAG 챗봇 |
 | FastAPI | [fastapi](fastapi) | 회원 관리 API, 계층 분리 구조, SQLAlchemy ORM |
 | 쓰레드 · 비동기 | [thread](thread) | asyncio, threading, Lock, GIL, ThreadPoolExecutor, Queue, FastAPI 동시성 |
-| FrontEnd | [FrontEnd](FrontEnd) | HTML 문서 구조, 기본 태그, 시맨틱 태그, 블록 · 인라인 요소, 표, 멀티미디어, 폼, head 메타데이터, 웹 표준 · 접근성, CSS 선택자, 박스 모델, Flexbox, position, 가상 클래스, 애니메이션 |
+| FrontEnd | [FrontEnd](FrontEnd) | HTML 문서 구조, 기본 태그, 시맨틱 태그, 블록 · 인라인 요소, 표, 멀티미디어, 폼, head 메타데이터, 웹 표준 · 접근성, CSS 선택자, 박스 모델, Flexbox, position, 가상 클래스, 애니메이션, JavaScript 변수 · 조건 · 배열 · 반복 · 함수 · 콜백 · 객체 |
 | Git · GitHub | [git-github](git-github) | Git 기본 명령어와 GitHub 협업 흐름 정리 |
 
 ## 학습 기록
@@ -99,6 +99,11 @@
 | 11 | 2026-12-11 | CSS 실습 1 — Flexbox로 페이지 뼈대 만들기 | [css-layout-practice](FrontEnd/css/2026-12-11-07-css-layout-practice.md) |
 | 12 | 2026-12-11 | CSS 실습 2 — 블로그 페이지 만들기와 다시 고치기 | [css-blog-page](FrontEnd/css/2026-12-11-08-css-blog-page.md) |
 | 13 | 2026-12-11 | CSS 실습 3 — 프로필 카드와 글리치 효과 | [css-profile-card](FrontEnd/css/2026-12-11-09-css-profile-card.md) |
+| 14 | 2026-12-14 | JavaScript 기초 1 — 출력, 변수와 자료형 | [js-output-variable-type](FrontEnd/js/2026-12-14-01-js-output-variable-type.md) |
+| 15 | 2026-12-14 | JavaScript 기초 2 — 조건문과 논리 연산자 | [js-condition](FrontEnd/js/2026-12-14-02-js-condition.md) |
+| 16 | 2026-12-14 | JavaScript 기초 3 — 배열과 반복문 | [js-array-loop](FrontEnd/js/2026-12-14-03-js-array-loop.md) |
+| 17 | 2026-12-14 | JavaScript 기초 4 — 함수, 화살표 함수, 콜백, 객체 | [js-function-callback-object](FrontEnd/js/2026-12-14-04-js-function-callback-object.md) |
+| 18 | 2026-12-14 | JavaScript 실습 — 장바구니 계산기 | [js-cart-total](FrontEnd/js/2026-12-14-05-js-cart-total.md) |
 
 ### Git · GitHub
 
