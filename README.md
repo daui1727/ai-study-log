@@ -13,7 +13,7 @@
 | LLM | [llm](llm) | RAG 개념, LangChain LCEL 기반 RAG 챗봇 |
 | FastAPI | [fastapi](fastapi) | 회원 관리 API, 계층 분리 구조, SQLAlchemy ORM |
 | 쓰레드 · 비동기 | [thread](thread) | asyncio, threading, Lock, GIL, ThreadPoolExecutor, Queue, FastAPI 동시성 |
-| FrontEnd | [FrontEnd](FrontEnd) | HTML 문서 구조, 기본 태그, 시맨틱 태그, 블록 · 인라인 요소, 표, 멀티미디어, 폼, head 메타데이터, 웹 표준 · 접근성, CSS 선택자, 박스 모델, Flexbox, position, 가상 클래스, 애니메이션, JavaScript 변수 · 조건 · 배열 · 반복 · 함수 · 콜백 · 객체 |
+| FrontEnd | [FrontEnd](FrontEnd) | HTML 문서 구조, 기본 태그, 시맨틱 태그, 블록 · 인라인 요소, 표, 멀티미디어, 폼, head 메타데이터, 웹 표준 · 접근성, CSS 선택자, 박스 모델, Flexbox, position, 가상 클래스, 애니메이션, JavaScript 변수 · 조건 · 배열 · 반복 · 함수 · 콜백 · 객체, 배열 메서드 · 이벤트 · 비동기 콜백 · Promise.all |
 | Git · GitHub | [git-github](git-github) | Git 기본 명령어와 GitHub 협업 흐름 정리 |
 
 ## 학습 기록
@@ -104,6 +104,12 @@
 | 16 | 2026-12-14 | JavaScript 기초 3 — 배열과 반복문 | [js-array-loop](FrontEnd/js/2026-12-14-03-js-array-loop.md) |
 | 17 | 2026-12-14 | JavaScript 기초 4 — 함수, 화살표 함수, 콜백, 객체 | [js-function-callback-object](FrontEnd/js/2026-12-14-04-js-function-callback-object.md) |
 | 18 | 2026-12-14 | JavaScript 실습 — 장바구니 계산기 | [js-cart-total](FrontEnd/js/2026-12-14-05-js-cart-total.md) |
+| 19 | 2026-12-16 | JavaScript 콜백 1 — 함수도 값이다, 배열 메서드 직접 만들기 | [js-callback-basics](FrontEnd/js/2026-12-16-06-js-callback-basics.md) |
+| 20 | 2026-12-16 | JavaScript 콜백 2 — 배열 메서드와 체이닝 | [js-array-method-callback](FrontEnd/js/2026-12-16-07-js-array-method-callback.md) |
+| 21 | 2026-12-16 | JavaScript 콜백 3 — 이벤트 리스너 콜백 | [js-event-listener](FrontEnd/js/2026-12-16-08-js-event-listener.md) |
+| 22 | 2026-12-16 | JavaScript 콜백 4 — 비동기 콜백 | [js-async-callback](FrontEnd/js/2026-12-16-09-js-async-callback.md) |
+| 23 | 2026-12-16 | JavaScript 콜백 종합 — 미니 쇼핑몰 | [js-mini-shop](FrontEnd/js/2026-12-16-10-js-mini-shop.md) |
+| 24 | 2026-12-16 | JavaScript 콜백 실무 과제 — 배달 앱 주문 처리 (풀기 전 정리) | [js-async-delivery-practice](FrontEnd/js/2026-12-16-11-js-async-delivery-practice.md) |
 
 ### Git · GitHub
 

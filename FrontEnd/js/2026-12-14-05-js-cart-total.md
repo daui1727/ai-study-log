@@ -123,7 +123,7 @@ console.log('결제 금액 : ' + won(pay));
 <details>
 <summary>Q3. subtotal 을 for 문 대신 콜백 메서드로 쓸 수 있을까?</summary>
 
-`reduce`를 쓰면 한 줄이 된다 (보충 — 다음에 학습).
+`reduce`를 쓰면 한 줄이 된다 (→ [콜백 2](2026-12-16-07-js-array-method-callback.md)에서 학습).
 
 ```js
 const subtotal = (items) => items.reduce((total, item) => total + item.price * item.qty, 0);
