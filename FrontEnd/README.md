@@ -6,6 +6,7 @@ HTML은 46개의 작은 예제(문서 뼈대 → 기본 태그 → 의미와 개
 CSS는 57개의 작은 예제(선택자 → 박스 모델 → Flexbox → position → 가상 클래스 → 애니메이션)를 **CSS가 지워진 빈칸 파일에 직접 작성**하며 익혔습니다.
 JavaScript는 기본 문법(출력 → 변수 → 조건 → 배열 → 반복 → 함수 → 콜백 → 객체)을 **TODO 주석을 따라 직접 작성하고 콘솔로 확인**하며 익히고, 장바구니 계산기로 종합했습니다.
 이어서 콜백 함수 실습 10단계(함수도 값 → 배열 메서드 직접 구현 → reduce · sort → 체이닝 → 이벤트 → 비동기)를 풀고, 미니 쇼핑몰로 묶었습니다.
+이후 클로저로 "값이 남는 이유"를 정리하고, 객체 실습(속성 · 참조 · CRUD · JSON · 클래스)으로 데이터를 다루는 방법을 넓혔습니다.
 
 ## 학습 흐름
 
@@ -54,6 +55,16 @@ JS 4    함수 · 콜백 · 객체 — 함수 선언 vs 표현식, 화살표 함
  ↓
 과제    배달 앱 주문 처리 — 실패 조건 순서, 4단계 async/await, Promise.all 동시 요청 (풀기 전 정리)
  ↓
+클로저  렉시컬 스코프, 상태 숨기기, 버튼별 카운터, var vs let
+ ↓
+객체 1  속성 · 메서드 · this · 순회 (entries ⇄ fromEntries)
+ ↓
+객체 2  참조와 복사, 구조 분해 · 전개
+ ↓
+객체 3  객체 배열 CRUD, JSON 변환과 집계
+ ↓
+객체 4  클래스 · 상속, 도서 대출 프로젝트 (작성 중)
+ ↓
 JS      (예정) DOM 심화, fetch로 FastAPI 연결
 ```
 
@@ -85,6 +96,11 @@ JS      (예정) DOM 심화, fetch로 FastAPI 연결
 | 22 | 2026-12-16 | JavaScript 콜백 4 — 비동기 콜백 | `setTimeout(fn, 0)` 순서, 이벤트 루프, 에러 우선 콜백, 콜백 지옥, `promisify`, `async` · `await` · `try/catch` | [정리 보기](js/2026-12-16-09-js-async-callback.md) |
 | 23 | 2026-12-16 | JavaScript 콜백 종합 — 미니 쇼핑몰 | 상태 → 계산 → `render`, 비교 콜백 객체, `map + join`, `data-id` 문자열, 이벤트 위임, `debounce` · 클로저 | [정리 보기](js/2026-12-16-10-js-mini-shop.md) |
 | 24 | 2026-12-16 | JavaScript 콜백 실무 과제 — 배달 앱 주문 처리 (풀기 전 정리) | 타이머끼리의 순서, 실패 조건 검사 순서, `=== undefined` vs falsy, 4단계 `async/await`, `Promise.all` · 구조 분해, 순차 vs 동시 | [정리 보기](js/2026-12-16-11-js-async-delivery-practice.md) |
+| 25 | 2026-12-17 | JavaScript 클로저 — 렉시컬 스코프와 상태 숨기기 | 렉시컬 스코프, 클로저, 정보 은닉, 버튼별 카운터, `var` vs `let`, 즉시 실행 함수 | [정리 보기](js/2026-12-17-12-js-closure-scope.md) |
+| 26 | 2026-12-21 | JavaScript 객체 1 — 속성, 메서드와 this, 순회 | `delete` · `in`, `?.` · `??`, `this`, 메서드 체이닝, `Object.entries` · `fromEntries` | [정리 보기](js/2026-12-21-13-js-object-method-iteration.md) |
+| 27 | 2026-12-21 | JavaScript 객체 2 — 참조와 복사, 구조 분해 | 원시값 vs 참조, 얕은 · 깊은 복사, `structuredClone`, `freeze`, 구조 분해, 전개 | [정리 보기](js/2026-12-21-14-js-reference-copy-destructuring.md) |
+| 28 | 2026-12-21 | JavaScript 객체 3 — 객체 배열 CRUD와 JSON | 불변 CRUD, 색인 `Map`, `JSON.parse` · `stringify`, `try · catch`, `reduce` 집계 | [정리 보기](js/2026-12-21-15-js-object-array-json.md) |
+| 29 | 2026-12-21 | JavaScript 객체 4 — 클래스와 도서 대출 프로젝트 (작성 중) | `prototype`, `class`, getter · `static` · `#private`, `extends` · `super`, `localStorage` | [정리 보기](js/2026-12-21-16-js-class-library-practice.md) |
 
 ## 태그 치트시트
 
@@ -155,6 +171,12 @@ JS      (예정) DOM 심화, fetch로 FastAPI 연결
 | 배열 메서드 | `reduce((acc, x) => …, 초기값)`, `[...arr].sort((a, b) => a - b)`, `find` · `findIndex` · `some` · `every`, `Object.entries` | 콜백 2 |
 | 이벤트 | `el.addEventListener('click', fn)`, `e.target`, `e.preventDefault()`, `closest()`, `dataset`, `{ once: true }` | 콜백 3 · 종합 |
 | 비동기 | `setTimeout` · `clearTimeout`, `(err, data) =>`, `new Promise((resolve, reject) => …)`, `async` · `await` · `try/catch`, `Promise.all([...])` | 콜백 4 · 종합 · 과제 |
+| 클로저 | 함수 안의 `let` + 함수 반환, `(function () { … }())` | 클로저 |
+| 객체 다루기 | `delete`, `'키' in obj`, `??`, `Object.keys · values · entries · fromEntries` | 객체 1 |
+| 복사 | `{ ...obj }`(얕은), `structuredClone(obj)`(깊은), `Object.freeze()` | 객체 2 |
+| 구조 분해 | `const { a, b = 1, ...rest } = obj`, `const [x, ...others] = arr` | 객체 2 |
+| JSON | `JSON.parse(문자열)`, `JSON.stringify(객체)`, `new Map(쌍 배열)` | 객체 3 |
+| 클래스 | `class`, `constructor`, `get` · `set`, `static`, `#필드`, `extends`, `super` | 객체 4 |
 
 ### 헷갈리는 짝 한 번에 보기 (JS)
 
@@ -179,6 +201,10 @@ JS      (예정) DOM 심화, fetch로 FastAPI 연결
 | `return` vs 콜백 (비동기) | 바로 결과를 줌 / 나중에 끝나는 결과를 전달 |
 | `await` 여러 번 vs `Promise.all` | 앞 결과가 필요할 때 순차(시간 합) / 서로 필요 없을 때 동시(가장 느린 것 하나) |
 | `!obj[key]` vs `obj[key] === undefined` | 0 · '' 도 없다고 판단 / 정말 값이 없을 때만 |
+| `\|\|` vs `??` | 0 · ''도 기본값으로 바꿈 / `null` · `undefined`만 |
+| `b = a` vs `{ ...a }` vs `structuredClone(a)` | 같은 객체 / 한 겹 복사 / 전체 복사 |
+| `const` vs `Object.freeze` | 재할당을 막음 / 속성 변경을 막음(한 겹) |
+| 객체 속성 vs 클로저 변수 · `#private` | 밖에서 바꿀 수 있음 / 메서드로만 |
 
 ## 사용 환경
 
@@ -240,6 +266,8 @@ CSS는 틀리면 화면이 이상해 보이기라도 하지만, JS는 **틀린 �
 ### 다음에 해 볼 것
 
 - 아직 작성하지 않은 06 함수 · 07 콜백 · 08 객체 실습 파일을 풀어 개념을 다시 다진다.
+- [도서 대출 프로젝트](js/2026-12-21-16-js-class-library-practice.md)의 남은 메서드 · 화면을 완성한 뒤, 08 · 09 클래스 실습을 푼다.
+- [객체 3](js/2026-12-21-15-js-object-array-json.md)의 CRUD · JSON 변환을 코드를 가린 채 혼자 다시 작성한다.
 - `for` + 누적으로 쓴 `subtotal`을 `reduce`로 바꿔 보고, 둘 중 어느 쪽이 읽기 쉬운지 비교한다.
 - ~~DOM 단원에서 장바구니를 화면에 그리고, `<select>`가 바뀌면 다시 계산한다.~~ → [미니 쇼핑몰](js/2026-12-16-10-js-mini-shop.md)에서 `render()` · `change` 이벤트로 진행
 - [배달 앱 과제](js/2026-12-16-11-js-async-delivery-practice.md)의 TODO 1 ~ 9를 풀고, 노트의 예상 질문과 실제 결과를 비교해 기록한다.
