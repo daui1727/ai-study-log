@@ -7,6 +7,7 @@ CSS는 57개의 작은 예제(선택자 → 박스 모델 → Flexbox → positi
 JavaScript는 기본 문법(출력 → 변수 → 조건 → 배열 → 반복 → 함수 → 콜백 → 객체)을 **TODO 주석을 따라 직접 작성하고 콘솔로 확인**하며 익히고, 장바구니 계산기로 종합했습니다.
 이어서 콜백 함수 실습 10단계(함수도 값 → 배열 메서드 직접 구현 → reduce · sort → 체이닝 → 이벤트 → 비동기)를 풀고, 미니 쇼핑몰로 묶었습니다.
 이후 클로저로 "값이 남는 이유"를 정리하고, 객체 실습(속성 · 참조 · CRUD · JSON · 클래스)으로 데이터를 다루는 방법을 넓혔습니다.
+DOM은 **선택 → 탐색 → 생성 · 삭제 → 속성 · class** 순서를 익히고 [dom](dom) 폴더에 5개 노트로 정리했습니다.
 
 ## 학습 흐름
 
@@ -65,7 +66,17 @@ JS 4    함수 · 콜백 · 객체 — 함수 선언 vs 표현식, 화살표 함
  ↓
 객체 4  클래스 · 상속, 도서 대출 프로젝트 (작성 중)
  ↓
-JS      (예정) DOM 심화, fetch로 FastAPI 연결
+DOM 1   요소 선택 — id · class · CSS 선택자, 읽기 · 바꾸기 · 이벤트
+ ↓
+DOM 2   살아있는 목록 vs 정적 목록, 반복 중 삭제
+ ↓
+DOM 3   트리 탐색 — 부모 · 자식 · 형제, Node vs Element
+ ↓
+DOM 4   생성 · 삽입 · 삭제 · 교체, 입력값 안전 출력
+ ↓
+DOM 5   attribute vs property, classList와 style
+ ↓
+다음    (예정) fetch로 FastAPI 연결
 ```
 
 ## 학습 목록
@@ -101,6 +112,11 @@ JS      (예정) DOM 심화, fetch로 FastAPI 연결
 | 27 | 2026-12-21 | JavaScript 객체 2 — 참조와 복사, 구조 분해 | 원시값 vs 참조, 얕은 · 깊은 복사, `structuredClone`, `freeze`, 구조 분해, 전개 | [정리 보기](js/2026-12-21-14-js-reference-copy-destructuring.md) |
 | 28 | 2026-12-21 | JavaScript 객체 3 — 객체 배열 CRUD와 JSON | 불변 CRUD, 색인 `Map`, `JSON.parse` · `stringify`, `try · catch`, `reduce` 집계 | [정리 보기](js/2026-12-21-15-js-object-array-json.md) |
 | 29 | 2026-12-21 | JavaScript 객체 4 — 클래스와 도서 대출 프로젝트 (작성 중) | `prototype`, `class`, getter · `static` · `#private`, `extends` · `super`, `localStorage` | [정리 보기](js/2026-12-21-16-js-class-library-practice.md) |
+| 30 | 2026-12-22 | DOM 1 — 요소 선택하고 바꾸기 | `getElementById`, `querySelector(All)`, CSS 선택자, `null`, `textContent`, `value` | [정리 보기](dom/2026-12-22-01-dom-select-elements.md) |
+| 31 | 2026-12-22 | DOM 2 — HTMLCollection과 NodeList | live · static, 반복 중 삭제, `Array.from`, 역순 반복 | [정리 보기](dom/2026-12-22-02-dom-collection-live-static.md) |
+| 32 | 2026-12-22 | DOM 3 — 트리 탐색, Node와 Element | 부모 · 자식 · 형제, `closest`, `childNodes` vs `children`, `nodeType` | [정리 보기](dom/2026-12-22-03-dom-traversal-node-element.md) |
+| 33 | 2026-12-22 | DOM 4 — 생성 · 삽입 · 삭제 · 교체 | `createElement`, `append` · `prepend`, `DocumentFragment`, `replaceChild`, XSS | [정리 보기](dom/2026-12-22-04-dom-create-insert-remove.md) |
+| 34 | 2026-12-23 | DOM 5 — 속성과 프로퍼티, class와 style | attribute vs property, `checked`, `classList`, `getComputedStyle` | [정리 보기](dom/2026-12-23-05-dom-attribute-class-style.md) |
 
 ## 태그 치트시트
 
@@ -206,6 +222,34 @@ JS      (예정) DOM 심화, fetch로 FastAPI 연결
 | `const` vs `Object.freeze` | 재할당을 막음 / 속성 변경을 막음(한 겹) |
 | 객체 속성 vs 클로저 변수 · `#private` | 밖에서 바꿀 수 있음 / 메서드로만 |
 
+## DOM 치트시트
+
+```text
+① 선택  →  ② 읽기 · 바꾸기  →  ③ 이벤트 연결  →  화면 갱신
+```
+
+| 분류 | 코드 형식 | 정리 |
+|---|---|---|
+| 선택 | `getElementById('id')`, `querySelector('#box .item')`, `querySelectorAll('.item')` | DOM 1 |
+| 읽기 · 바꾸기 | `el.textContent`, `input.value`, `el.style.backgroundColor` | DOM 1 |
+| 반복 적용 | `목록.forEach((el, i) => …)`, `Array.from(컬렉션)` | DOM 2 |
+| 탐색 | `parentElement`, `children`, `nextElementSibling`, `closest('.card')` | DOM 3 |
+| 생성 · 삽입 | `createElement` → `textContent` → `append` · `prepend` · `insertBefore` | DOM 4 |
+| 삭제 · 교체 | `el.remove()`, `parent.replaceChild(새것, 헌것)` | DOM 4 |
+| 속성 · class | `getAttribute` · `setAttribute`, `classList.add · toggle · contains` | DOM 5 |
+
+### 헷갈리는 짝 한 번에 보기 (DOM)
+
+| 짝 | 구분 기준 |
+|---|---|
+| `getElementById('a')` vs `querySelector('#a')` | `#` 없이 / `#`을 붙여서 |
+| `getElementsBy…` vs `querySelectorAll` | 살아있는 목록 / 찾은 순간의 목록 |
+| `children` vs `childNodes` | 요소만 / 공백 텍스트까지 |
+| `appendChild` vs `append` | 노드 1개 / 여러 개 · 문자열 |
+| `textContent` vs `innerText` | 숨긴 글자 포함 / 화면에 보이는 글자 |
+| attribute vs property | HTML에 적힌 처음 값 / 지금 값 |
+| `classList` vs `style` | 상태에 따른 모양 / 계산되는 값 |
+
 ## 사용 환경
 
 | 구분 | 내용 |
@@ -265,6 +309,7 @@ CSS는 틀리면 화면이 이상해 보이기라도 하지만, JS는 **틀린 �
 
 ### 다음에 해 볼 것
 
+- [DOM 노트](dom)의 예상 질문을 직접 실행해 결과를 비교한다.
 - 아직 작성하지 않은 06 함수 · 07 콜백 · 08 객체 실습 파일을 풀어 개념을 다시 다진다.
 - [도서 대출 프로젝트](js/2026-12-21-16-js-class-library-practice.md)의 남은 메서드 · 화면을 완성한 뒤, 08 · 09 클래스 실습을 푼다.
 - [객체 3](js/2026-12-21-15-js-object-array-json.md)의 CRUD · JSON 변환을 코드를 가린 채 혼자 다시 작성한다.

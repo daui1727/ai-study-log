@@ -13,7 +13,7 @@
 | LLM | [llm](llm) | RAG 개념, LangChain LCEL 기반 RAG 챗봇 |
 | FastAPI | [fastapi](fastapi) | 회원 관리 API, 계층 분리 구조, SQLAlchemy ORM |
 | 쓰레드 · 비동기 | [thread](thread) | asyncio, threading, Lock, GIL, ThreadPoolExecutor, Queue, FastAPI 동시성 |
-| FrontEnd | [FrontEnd](FrontEnd) | HTML 문서 구조, 기본 태그, 시맨틱 태그, 블록 · 인라인 요소, 표, 멀티미디어, 폼, head 메타데이터, 웹 표준 · 접근성, CSS 선택자, 박스 모델, Flexbox, position, 가상 클래스, 애니메이션, JavaScript 변수 · 조건 · 배열 · 반복 · 함수 · 콜백 · 객체, 배열 메서드 · 이벤트 · 비동기 콜백 · Promise.all, 클로저, 객체 참조 · 복사 · 구조 분해 · JSON · 클래스 |
+| FrontEnd | [FrontEnd](FrontEnd) | HTML 문서 구조, 기본 태그, 시맨틱 태그, 블록 · 인라인 요소, 표, 멀티미디어, 폼, head 메타데이터, 웹 표준 · 접근성, CSS 선택자, 박스 모델, Flexbox, position, 가상 클래스, 애니메이션, JavaScript 변수 · 조건 · 배열 · 반복 · 함수 · 콜백 · 객체, 배열 메서드 · 이벤트 · 비동기 콜백 · Promise.all, 클로저, 객체 참조 · 복사 · 구조 분해 · JSON · 클래스, DOM 선택 · 탐색 · 조작 |
 | Git · GitHub | [git-github](git-github) | Git 기본 명령어와 GitHub 협업 흐름 정리 |
 
 ## 학습 기록
@@ -115,6 +115,11 @@
 | 27 | 2026-12-21 | JavaScript 객체 2 — 참조와 복사, 구조 분해 | [js-reference-copy-destructuring](FrontEnd/js/2026-12-21-14-js-reference-copy-destructuring.md) |
 | 28 | 2026-12-21 | JavaScript 객체 3 — 객체 배열 CRUD와 JSON | [js-object-array-json](FrontEnd/js/2026-12-21-15-js-object-array-json.md) |
 | 29 | 2026-12-21 | JavaScript 객체 4 — 클래스와 도서 대출 프로젝트 (작성 중) | [js-class-library-practice](FrontEnd/js/2026-12-21-16-js-class-library-practice.md) |
+| 30 | 2026-12-22 | DOM 1 — 요소 선택하고 바꾸기 | [dom-select-elements](FrontEnd/dom/2026-12-22-01-dom-select-elements.md) |
+| 31 | 2026-12-22 | DOM 2 — HTMLCollection과 NodeList | [dom-collection-live-static](FrontEnd/dom/2026-12-22-02-dom-collection-live-static.md) |
+| 32 | 2026-12-22 | DOM 3 — 트리 탐색, Node와 Element | [dom-traversal-node-element](FrontEnd/dom/2026-12-22-03-dom-traversal-node-element.md) |
+| 33 | 2026-12-22 | DOM 4 — 생성 · 삽입 · 삭제 · 교체 | [dom-create-insert-remove](FrontEnd/dom/2026-12-22-04-dom-create-insert-remove.md) |
+| 34 | 2026-12-23 | DOM 5 — 속성과 프로퍼티, class와 style | [dom-attribute-class-style](FrontEnd/dom/2026-12-23-05-dom-attribute-class-style.md) |
 
 ### Git · GitHub
 
