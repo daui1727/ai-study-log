@@ -8,6 +8,7 @@ JavaScript는 기본 문법(출력 → 변수 → 조건 → 배열 → 반복 �
 이어서 콜백 함수 실습 10단계(함수도 값 → 배열 메서드 직접 구현 → reduce · sort → 체이닝 → 이벤트 → 비동기)를 풀고, 미니 쇼핑몰로 묶었습니다.
 이후 클로저로 "값이 남는 이유"를 정리하고, 객체 실습(속성 · 참조 · CRUD · JSON · 클래스)으로 데이터를 다루는 방법을 넓혔습니다.
 DOM은 **선택 → 탐색 → 생성 · 삭제 → 속성 · class** 순서를 익히고 [dom](dom) 폴더에 5개 노트로 정리했습니다.
+Node.js는 **구조 · 이벤트 루프 → 비동기 처리 → HTTP 서버 · 부하 테스트** 순서로 [Nodejs](Nodejs) 폴더에 3개 노트로 정리했습니다.
 
 ## 학습 흐름
 
@@ -76,6 +77,12 @@ DOM 4   생성 · 삽입 · 삭제 · 교체, 입력값 안전 출력
  ↓
 DOM 5   attribute vs property, classList와 style
  ↓
+Node 1  구조와 이벤트 루프 — V8 · libuv · 스레드 풀, 실행 순서
+ ↓
+Node 2  비동기 처리 — 콜백 → Promise → async/await, Promise.all
+ ↓
+Node 3  HTTP 서버 — 요청 · 응답 흐름, fetch, k6 부하 테스트
+ ↓
 다음    (예정) fetch로 FastAPI 연결
 ```
 
@@ -117,6 +124,9 @@ DOM 5   attribute vs property, classList와 style
 | 32 | 2026-12-22 | DOM 3 — 트리 탐색, Node와 Element | 부모 · 자식 · 형제, `closest`, `childNodes` vs `children`, `nodeType` | [정리 보기](dom/2026-12-22-03-dom-traversal-node-element.md) |
 | 33 | 2026-12-22 | DOM 4 — 생성 · 삽입 · 삭제 · 교체 | `createElement`, `append` · `prepend`, `DocumentFragment`, `replaceChild`, XSS | [정리 보기](dom/2026-12-22-04-dom-create-insert-remove.md) |
 | 34 | 2026-12-23 | DOM 5 — 속성과 프로퍼티, class와 style | attribute vs property, `checked`, `classList`, `getComputedStyle` | [정리 보기](dom/2026-12-23-05-dom-attribute-class-style.md) |
+| 35 | 2026-12-23 | Node.js 1 — 구조와 이벤트 루프 | V8, libuv, 스레드 풀, 블로킹, `nextTick` · 마이크로태스크 · `setImmediate` | [정리 보기](Nodejs/2026-12-23-01-nodejs-architecture-event-loop.md) |
+| 36 | 2026-12-23 | Node.js 2 — 콜백 · Promise · async/await | 에러 우선 콜백, 체이닝, 에러 처리, `all` · `allSettled` · `race` · `any`, `promisify` | [정리 보기](Nodejs/2026-12-23-02-nodejs-callback-promise-async.md) |
+| 37 | 2026-12-23 | Node.js 3 — HTTP 서버, API 호출, 부하 테스트 | `http.createServer`, 라우팅, `fetch` · `res.ok`, 재시도, `k6`, p95 | [정리 보기](Nodejs/2026-12-23-03-nodejs-http-server-load-test.md) |
 
 ## 태그 치트시트
 
@@ -249,6 +259,20 @@ DOM 5   attribute vs property, classList와 style
 | `textContent` vs `innerText` | 숨긴 글자 포함 / 화면에 보이는 글자 |
 | attribute vs property | HTML에 적힌 처음 값 / 지금 값 |
 | `classList` vs `style` | 상태에 따른 모양 / 계산되는 값 |
+
+## Node.js 치트시트
+
+```text
+① 요청 · 작업  →  ② libuv · OS에 위임  →  ③ 콜백 큐  →  ④ 이벤트 루프가 실행
+```
+
+| 분류 | 코드 형식 | 정리 |
+|---|---|---|
+| 실행 순서 | 동기 → `process.nextTick` → `Promise` → `setTimeout` · I/O · `setImmediate` | Node 1 |
+| 비동기 | `(err, data) =>`, `then` · `catch`, `async` · `await`, `Promise.all` | Node 2 |
+| 내장 API | `fs/promises`, `timers/promises`, `promisify`, `events.once` | Node 2 |
+| 서버 | `createServer((req, res) => …)`, `res.end()`, `listen(포트)` | Node 3 |
+| 호출 · 측정 | `fetch` + `res.ok`, `AbortSignal.timeout(ms)`, `k6 run` | Node 3 |
 
 ## 사용 환경
 

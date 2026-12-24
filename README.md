@@ -13,7 +13,7 @@
 | LLM | [llm](llm) | RAG 개념, LangChain LCEL 기반 RAG 챗봇 |
 | FastAPI | [fastapi](fastapi) | 회원 관리 API, 계층 분리 구조, SQLAlchemy ORM |
 | 쓰레드 · 비동기 | [thread](thread) | asyncio, threading, Lock, GIL, ThreadPoolExecutor, Queue, FastAPI 동시성 |
-| FrontEnd | [FrontEnd](FrontEnd) | HTML 문서 구조, 기본 태그, 시맨틱 태그, 블록 · 인라인 요소, 표, 멀티미디어, 폼, head 메타데이터, 웹 표준 · 접근성, CSS 선택자, 박스 모델, Flexbox, position, 가상 클래스, 애니메이션, JavaScript 변수 · 조건 · 배열 · 반복 · 함수 · 콜백 · 객체, 배열 메서드 · 이벤트 · 비동기 콜백 · Promise.all, 클로저, 객체 참조 · 복사 · 구조 분해 · JSON · 클래스, DOM 선택 · 탐색 · 조작 |
+| FrontEnd | [FrontEnd](FrontEnd) | HTML 문서 구조, 기본 태그, 시맨틱 태그, 블록 · 인라인 요소, 표, 멀티미디어, 폼, head 메타데이터, 웹 표준 · 접근성, CSS 선택자, 박스 모델, Flexbox, position, 가상 클래스, 애니메이션, JavaScript 변수 · 조건 · 배열 · 반복 · 함수 · 콜백 · 객체, 배열 메서드 · 이벤트 · 비동기 콜백 · Promise.all, 클로저, 객체 참조 · 복사 · 구조 분해 · JSON · 클래스, DOM 선택 · 탐색 · 조작, Node.js 구조 · 이벤트 루프 · HTTP 서버 · 부하 테스트 |
 | Git · GitHub | [git-github](git-github) | Git 기본 명령어와 GitHub 협업 흐름 정리 |
 
 ## 학습 기록
@@ -120,6 +120,9 @@
 | 32 | 2026-12-22 | DOM 3 — 트리 탐색, Node와 Element | [dom-traversal-node-element](FrontEnd/dom/2026-12-22-03-dom-traversal-node-element.md) |
 | 33 | 2026-12-22 | DOM 4 — 생성 · 삽입 · 삭제 · 교체 | [dom-create-insert-remove](FrontEnd/dom/2026-12-22-04-dom-create-insert-remove.md) |
 | 34 | 2026-12-23 | DOM 5 — 속성과 프로퍼티, class와 style | [dom-attribute-class-style](FrontEnd/dom/2026-12-23-05-dom-attribute-class-style.md) |
+| 35 | 2026-12-23 | Node.js 1 — 구조와 이벤트 루프 | [nodejs-architecture-event-loop](FrontEnd/Nodejs/2026-12-23-01-nodejs-architecture-event-loop.md) |
+| 36 | 2026-12-23 | Node.js 2 — 콜백 · Promise · async/await | [nodejs-callback-promise-async](FrontEnd/Nodejs/2026-12-23-02-nodejs-callback-promise-async.md) |
+| 37 | 2026-12-23 | Node.js 3 — HTTP 서버, API 호출, 부하 테스트 | [nodejs-http-server-load-test](FrontEnd/Nodejs/2026-12-23-03-nodejs-http-server-load-test.md) |
 
 ### Git · GitHub
 
